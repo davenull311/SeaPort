@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeaPort · Operations</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <strong class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <path fill="#53ded0" d="M17 2h3v4h6v6l-3-1V9H13v2l-3 1V6h7zM3 17l14-6v15c-5-4-6 1-10-1zM33 17l-14-6v15c6-4 6 1 10-1z"/>
+          <path fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" d="M3 29q4 4 8 0 3-3 7 0t7 0q3-3 8 0"/>
+        </svg>SeaPort
+      </strong>
+      <nav aria-label="Workspace">
+        <button data-tab="overview" aria-current="page"><i data-icon="grid"></i>Overview</button>
+        <button data-tab="directory"><i data-icon="book"></i>Directory</button>
+        <button data-tab="activity"><i data-icon="pulse"></i>Activity</button>
+      </nav>
+      <button id="load"><i data-icon="upload"></i>Load world</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="location">
+        <h1><span id="title">SeaPort</span><i data-icon="down"></i>
+          <select id="ports" aria-label="Select port"></select>
+        </h1>
+        <span id="live" class="badge">Connecting</span>
+      </div>
+      <div class="controls">
+        <span class="clock"><i data-icon="clock"></i><span id="clock">00:00:00</span></span>
+        <select id="speed" aria-label="Simulation speed">
+          <option value="1">1×</option><option value="2">2×</option>
+          <option value="5">5×</option><option value="10">10×</option>
+        </select>
+        <button id="play" class="primary">Pause</button>
+        <button id="reset" title="Restart world" aria-label="Restart world"><i data-icon="reset"></i></button>
+      </div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <section id="overview" class="layout">
+      <article class="harbor">
+        <div class="heading"><h2><i data-icon="anchor"></i>Berth overview</h2><span id="occupied"></span></div>
+        <div id="map" aria-label="Berths and vessels"></div>
+      </article>
+      <article>
+        <div class="heading"><h2><i data-icon="ship"></i>Arrival queue <small id="waiting"></small></h2></div>
+        <div id="queue"></div>
+      </article>
+      <article>
+        <div class="heading">
+          <h2>Jobs <small id="total"></small></h2>
+          <div class="filters">
+            <label><i data-icon="search"></i><input id="find" type="search" placeholder="Search jobs" aria-label="Search jobs, ships, skills or IDs"></label>
+            <select id="status" aria-label="Filter by job status">
+              <option value="">All statuses</option>
+              <option>Running</option><option>Waiting</option><option>Paused</option>
+              <option>Completed</option><option>Cancelled</option><option>Blocked</option>
+            </select>
+          </div>
+        </div>
+        <div class="scroll">
+          <table class="jobs">
+            <thead><tr><th>Job</th><th>Vessel</th><th>Status</th><th>Progress</th><th>Actions</th></tr></thead>
+            <tbody id="jobs"></tbody>
+          </table>
+        </div>
+      </article>
+      <article>
+        <div class="heading"><h2><i data-icon="people"></i>Crew availability</h2><span id="free"></span></div>
+        <div id="crew"></div>
+        <button class="link" id="roster">View crew directory <i data-icon="right"></i></button>
+      </article>
+    </section>
+    <section id="directory" hidden>
+      <article>
+        <div class="heading">
+          <h2>Directory</h2>
+          <div class="filters">
+            <label><i data-icon="search"></i><input id="query" type="search" placeholder="Name, ID or skill" aria-label="Search directory"></label>
+            <select id="scope" aria-label="Directory scope"><option>Current port</option><option>All ports</option></select>
+            <select id="kind" aria-label="Record type">
+              <option>All records</option><option>Ports</option><option>Docks</option>
+              <option>Ships</option><option>Queue</option><option>Crew</option><option>Jobs</option>
+            </select>
+            <select id="sort" aria-label="Sort by"></select>
+          </div>
+        </div>
+        <div class="scroll"><table>
+          <thead><tr><th>Name</th><th>ID</th><th>Type</th><th>Port</th><th>Details</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table></div>
+      </article>
+    </section>
+    <section id="activity" hidden>
+      <article>
+        <div class="heading"><h2>Activity log</h2><span>Newest first</span></div>
+        <div id="events"></div>
+      </article>
+    </section>
+    <noscript>Enable JavaScript to use the simulation.</noscript>
+  </main>
+  <dialog aria-labelledby="dialogTitle">
+    <div class="heading">
+      <h2 id="dialogTitle"></h2>
+      <button aria-label="Close" id="close"><i data-icon="x"></i></button>
+    </div>
+    <div id="details"></div>
+  </dialog>
+</body>
+</html>
