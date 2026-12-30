@@ -1,0 +1,51 @@
+// Fictional manifest. Dimensions are in metres, durations in simulated seconds.
+port Baltimore 1 0
+dock Pier-01 11 1
+dock Pier-02 12 1
+dock Pier-03 13 1
+dock Pier-04 14 1
+
+// Four ships alongside and three awaiting berths
+cship Meridian 101 11 42300 218 32 11 27000 31500 620000
+pship Aurora 102 12 32000 186 28 8 1420 780 695
+cship Pacific 103 13 57800 256 38 13 36000 41200 820000
+cship Kestrel 104 14 24800 164 26 9 12400 16200 340000
+cship Atlas 105 1 61900 282 40 14 44000 54200 710000
+pship Solstice 106 1 36500 204 31 9 1200 720 601
+cship Mariner 107 1 28200 172 28 10 17800 21500 412000
+
+person Ava 201 1 operator
+person Sam 202 1 operator
+person Eli 203 1 operator
+person Zoe 204 1 inspector
+person Leo 205 1 mechanic
+person Jo 206 1 mechanic
+person Kai 207 1 electrician
+person Mia 208 1 welder
+person Ray 209 1 welder
+person Noah 210 1 pilot
+person Ola 211 1 inspector
+person Nia 212 1 electrician
+
+job Unload_cargo 301 101 90 operator operator
+job Engine_service 302 102 165 mechanic
+job Hull_inspection 303 103 120 inspector
+job Load_containers 304 104 185 operator operator
+job Electrical_check 305 104 75 electrician
+job Refuel 306 101 54 mechanic
+job Safety_drill 307 102 95 inspector pilot
+job Deck_repair 308 103 140 welder welder
+job Load_cargo 309 105 62.5 operator
+job Cabin_inspection 310 106 81 inspector
+job Repair_winch 311 107 74 welder mechanic
+
+// The last job deliberately requires a missing skill.
+port Annapolis 2 0
+dock East 21 2
+dock West 22 2
+pship Voyager 108 21 16000 132 22 6 350 240 190
+cship Pelican 109 2 18000 148 25 7 8000 11200 240000
+person Bea 213 2 inspector
+job Check_lifeboats 312 108 140 inspector
+job Check_cargo 313 109 65 inspector
+job Paint_hull 314 109 32 painter
